@@ -5,13 +5,15 @@ local cos,sin,rad = math.cos,math.sin,math.rad
 local max,min,clamp,ceil,abs = math.max,math.min,math.Clamp,math.ceil,math.abs
 local z_level = -.8
 local eye_mult = -.0001
+local dome_min_shift = -.5 -- Lowest the eye-height parallax can move the dome (very tall maps pushed it into the near plane)
 
 -- Generate dome mesh
 	local Render_Dome
 	local top_height = 20
 	local sc = 20
 
-	local e_r = rad(45)
+	local segments = 48 -- Was 8. The dome was an octagon, and the straight edges could be seen near the horizon.
+	local e_r = rad(360 / segments)
 	local t_s = 1
 	local function UVMulti(uv,mul)
 		return (uv - 0.5) * mul + 0.5
@@ -22,8 +24,8 @@ local eye_mult = -.0001
 			n = n + 1
 			tris[n] = { pos = pos, u = u, v = v, color = Color(255, 255, 255, a) }
 		end
-		for i = 1,8 do
-			local yaw = rad(45 * i)
+		for i = 1,segments do
+			local yaw = e_r * i
 			-- Generate the top
 			-- L
 			local c,s = cos(yaw),sin(yaw)
@@ -220,6 +222,7 @@ hook.Add("StormFox2.2DSkybox.CloudLayer","StormFox2.Client.Clouds",function(eye)
 			end
 			UpdateCloudMaterial(i,255)
 			sky_mats[i]:SetVector("$color",Vector(min(c.r * cloud_amplifier,255),min(c.g * cloud_amplifier,255),min(c.b * cloud_amplifier,255)) / 255 )
-			RenderDome(up * (z_level + 0.4 * ri) + eye * eye_mult,sky_mats[i],255)
+			-- The height part of the parallax is clamped, so on tall maps the dome is never pushed down into the near plane.
+			RenderDome(Vector(eye.x * eye_mult, eye.y * eye_mult, z_level + 0.4 * ri + max(eye.z * eye_mult, dome_min_shift)),sky_mats[i],255)
 		end
 end)
