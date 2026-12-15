@@ -26,6 +26,7 @@ StormFox2.Setting.AddSV("moonlock",true,nil,"Effects")
 local phase = StormFox2.Setting.AddSV("moonphase",true,nil,"Effects")
 
 StormFox2.Setting.AddSV("enable_skybox",true,nil, "Effect")
+StormFox2.Setting.AddSV("enable_skyeffects",true,nil, "Effects") -- Sun, moon, stars, clouds and sky-fog drawn over the sky
 StormFox2.Setting.AddSV("use_2dskybox",false,nil, "Effects")
 StormFox2.Setting.AddSV("overwrite_2dskybox","",nil, "Effects")
 

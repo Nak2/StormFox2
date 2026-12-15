@@ -1064,6 +1064,7 @@ local tabs = {
 		board:AddSetting("modifyshadows_rate")
 		board:AddTitle(niceName("#skybox"))
 		local skyobj = board:AddSetting("enable_skybox")
+		board:AddSetting("enable_skyeffects")
 		local t = {}
 		table.insert(t, board:AddSetting("use_2dskybox"))
 		table.insert(t, board:AddSetting("darken_2dskybox"))

@@ -64,6 +64,7 @@ local sunVisible
 			if not StormFox2.Moon then return end
 			if not StormFox2.Moon.GetAngle then return end
 		if not StormFox2.Setting.SFEnabled() then return end
+		if not StormFox2.Setting.GetCache("enable_skyeffects", true) then return end
 		local c_pos = StormFox2.util.RenderPos()
 		local sky = StormFox2.Setting.GetCache("enable_skybox", true)
 		local use_2d = StormFox2.Setting.GetCache("use_2dskybox",false)
@@ -216,6 +217,7 @@ local sunVisible
 	hook.Add( "RenderScreenspaceEffects", "StormFox2.Sun.beams", function()
 		if ( not render.SupportsPixelShaders_2_0() ) then return end
 		if not StormFox2.Setting.SFEnabled() or not beams:GetValue() then return end
+		if not StormFox2.Setting.GetCache("enable_skyeffects", true) then return end
 		local sunAltitude = StormFox2.Sun.GetAltitude()
 		if sunAltitude > -15 then
 			SunRender(sunAltitude)

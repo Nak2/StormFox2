@@ -29,12 +29,20 @@ CreateConVar("sf_enable_mapsupport","1",{FCVAR_REPLICATED,FCVAR_ARCHIVE},"StormF
 		MsgC( "	", Color(255,255,255), str, s, Color(155,155,255), "Created", Color( 255, 255, 255), "\n" )
 		return {ent}
 	end
+	-- StormFox draws its own sun, so the map's sun is turned off unless the sky-effects are disabled.
+	local function SetMapSun( bEnabled )
+		for _, ent in ipairs( ents.FindByClass( "env_sun" ) ) do
+			ent:Fire( bEnabled and "TurnOn" or "TurnOff" )
+		end
+	end
+	StormFox2.Setting.Callback("enable_skyeffects", function(bSkyEffects)
+		SetMapSun( not bSkyEffects )
+	end, "StormFox2.Entities.MapSun")
 	-- We need to use this function, as some entities spawn regardless of what the map has.
 	local function findEntities()
 		StormFox2.Msg( "Scanning mapentities ..." )
-		local tSunlist = ents.FindByClass( "env_sun" )
-		for i = 1, #tSunlist do -- Remove any env_suns, there should be only one but who knows
-			tSunlist[ i ]:Fire( "TurnOff" )
+		if StormFox2.Setting.Get("enable_skyeffects", true) then
+			SetMapSun( false )
 		end
 		StormFox2.Ent.env_skypaints = GetOrCreate( "env_skypaint" )
 		StormFox2.Ent.light_environments = GetOrCreate( "light_environment", true)
