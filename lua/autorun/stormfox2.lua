@@ -7,7 +7,7 @@ end
 StormFox2 = {}
 StormFox2.WorkShopVersion = false--game.IsDedicated()
 --<Var> StormFox's Version number
-	StormFox2.Version = 2.72
+	StormFox2.Version = 2.73
 	StormFox2.Loaded = false
 
 --[[<Shared>-----------------------------------------------------------------
