@@ -7,6 +7,15 @@ Creates or finds map entities
 ---------------------------------------------------------------------------]]
 StormFox2.Ent = {}
 CreateConVar("sf_enable_mapsupport","1",{FCVAR_REPLICATED,FCVAR_ARCHIVE},"StormFox2.setting.mapsupport")
+-- Entities StormFox keeps a reference to are kept on map cleanup (gmod_admin_cleanup).
+	local function KeepOnCleanup( tEnts )
+		for _, ent in ipairs( tEnts ) do
+			if IsValid( ent ) then
+				ent:AddEFlags( EFL_KEEP_ON_RECREATE_ENTITIES )
+			end
+		end
+		return tEnts
+	end
 -- Find or creat entities
 	local function GetOrCreate(str,only_get)
 		local l = ents.FindByClass(str)
@@ -14,7 +23,7 @@ CreateConVar("sf_enable_mapsupport","1",{FCVAR_REPLICATED,FCVAR_ARCHIVE},"StormF
 		if #l > 0 then
 			local s = string.rep(" ",24 - #str)
 			MsgC( "	", Color(255,255,255), str, s, Color(55,255,55), "Found", Color( 255, 255, 255), "\n" )
-			return l
+			return KeepOnCleanup( l )
 		end
 		if not con:GetBool() or only_get then -- Disabled mapsupport or don't create
 			local s = string.rep(" ",24 - #str)
@@ -27,7 +36,7 @@ CreateConVar("sf_enable_mapsupport","1",{FCVAR_REPLICATED,FCVAR_ARCHIVE},"StormF
 		ent._sfcreated = true
 		local s = string.rep(" ",24 - #str)
 		MsgC( "	", Color(255,255,255), str, s, Color(155,155,255), "Created", Color( 255, 255, 255), "\n" )
-		return {ent}
+		return KeepOnCleanup( {ent} )
 	end
 	-- StormFox draws its own sun, so the map's sun is turned off unless the sky-effects are disabled.
 	local function SetMapSun( bEnabled )

@@ -49,6 +49,7 @@ function ENT:Initialize()
 		
 		self:AddFlags( FL_WORLDBRUSH )
 		self:AddEFlags(EFL_NO_PHYSCANNON_INTERACTION)
+		self:AddEFlags(EFL_KEEP_ON_RECREATE_ENTITIES) -- Kept on map cleanup
 		self:SetKeyValue("gmod_allowphysgun", 0)
 		self:AddEFlags( EFL_NO_DAMAGE_FORCES )
 		self:SetCollisionGroup(COLLISION_GROUP_WORLD)

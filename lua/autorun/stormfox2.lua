@@ -7,7 +7,7 @@ end
 StormFox2 = {}
 StormFox2.WorkShopVersion = false--game.IsDedicated()
 --<Var> StormFox's Version number
-	StormFox2.Version = 2.73
+	StormFox2.Version = 2.74
 	StormFox2.Loaded = false
 
 --[[<Shared>-----------------------------------------------------------------
@@ -198,19 +198,3 @@ StormFox2.Msg("Version: V" .. StormFox2.Version .. (StormFox2.NikNaks and " (Nik
 			hook.Run( "StormFox2.PostEntityScan" )
 		end
 	end)
-
--- Hack to stop cleanupmap deleting things.
-	STORMFOX_CLEANUPMAP = STORMFOX_CLEANUPMAP or game.CleanUpMap
-	--<Ignore>
-	function game.CleanUpMap( dontSendToClients, ExtraFilters, ... )
-		ExtraFilters = ExtraFilters or {}
-		table.insert(ExtraFilters,"light_environment")
-		table.insert(ExtraFilters,"env_fog_controller")
-		table.insert(ExtraFilters,"shadow_control")
-		table.insert(ExtraFilters,"env_tonemap_controller")
-		table.insert(ExtraFilters,"env_wind")
-		table.insert(ExtraFilters,"env_skypaint")
-		table.insert(ExtraFilters,"sf_soundscape")
-		table.insert(ExtraFilters,"stormfox_streetlight_invisible")
-		STORMFOX_CLEANUPMAP(dontSendToClients,ExtraFilters, ...)
-	end
