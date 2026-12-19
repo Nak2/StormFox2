@@ -378,6 +378,6 @@ else -- Save
 			ent:SetLightBrightness(v[5] or 1)
 		end
 	end
+	-- Streetlights are kept on map cleanup, so they only need to be loaded once.
 	hook.Add( "InitPostEntity", "StormFox2.Streetlights.Load", loadStreetLights )
-	hook.Add( "PostCleanupMap", "StormFox2.Streetlights.Load", loadStreetLights )
 end
