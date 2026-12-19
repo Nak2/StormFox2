@@ -139,7 +139,7 @@ We overwrite the sky variables. Its much better to handle it clientside.
 		if not c then return end -- Make sure we use the table, and not the entity.
 		-- Top color + Thunder
 			local fogAm
-			if StormFox2.Fog then
+			if StormFox2.Fog and StormFox2.Fog.GetAmount then
 				fogAm = StormFox2.Fog.GetAmount()
 			end
 			local thunder = 0

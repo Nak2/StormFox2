@@ -61,16 +61,21 @@ end
 		-- Set a minimum
 		map_distance = 6000
 		for _, data in ipairs(tab) do
-			map_farZ = math.max(map_farZ, data.farz)
+			map_farZ = math.max(map_farZ, tonumber(data.farz) or -1)
 			-- Calculate fog-brightness. We can use this to scale the map-distance up to match the fog.
 				local col_brightness = 1
 				local density = (tonumber( data.fogmaxdensity or "" ) or 1)
 				if data.fogcolor then
-					local fcol = string.Explode(" ", data.fogcolor)
-					col_brightness = (0.2126 * fcol[1] + 0.7152 * fcol[2] + 0.0722 * fcol[3]) / 255
+					local fcol = {}
+					for n in string.gmatch(tostring(data.fogcolor), "%S+") do
+						fcol[#fcol + 1] = tonumber(n) or 0
+					end
+					if #fcol >= 3 then
+						col_brightness = (0.2126 * fcol[1] + 0.7152 * fcol[2] + 0.0722 * fcol[3]) / 255
+					end
 				end
 				density = density * col_brightness
-			map_distance = math.max(((data.fogend or 6000) / density), map_distance)
+			map_distance = math.max(((tonumber(data.fogend) or 6000) / density), map_distance)
 		end
 		-- It is important we don't overshoot farZ
 		if map_farZ > 0 then
